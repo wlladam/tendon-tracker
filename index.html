@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tendon Load Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="glass-card">
+            <header>
+                <p class="label">Current Strain Estimate</p>
+                <h1 id="total-score">0.0<span class="small">/10</span></h1>
+                <div id="ai-overview" class="ai-box">
+                    Waiting for session data...
+                </div>
+            </header>
+
+            <div class="workout-list">
+                <div class="table-header">
+                    <span>Exercise & Progression</span>
+                    <span>Hold / Effort</span>
+                    <span>Status</span>
+                </div>
+
+                <!-- Planche Row -->
+                <div class="workout-row" data-base-intensity="1.2">
+                    <div class="col">
+                        <label>Planche</label>
+                        <select class="progression-select">
+                            <option value="1.0">Tuck</option>
+                            <option value="1.8">Adv. Tuck</option>
+                            <option value="2.8">Straddle</option>
+                            <option value="4.0">Full</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <input type="number" class="time-input" placeholder="Secs">
+                        <div class="slider-container">
+                            <span class="slider-label">Effort</span>
+                            <input type="range" class="effort-slider" min="0.1" max="1.0" step="0.1" value="1.0">
+                        </div>
+                    </div>
+                    <span class="indicator">--</span>
+                </div>
+
+                <!-- Front Lever Row -->
+                <div class="workout-row" data-base-intensity="1.0">
+                    <div class="col">
+                        <label>Front Lever</label>
+                        <select class="progression-select">
+                            <option value="0.8">Tuck</option>
+                            <option value="1.5">Adv. Tuck</option>
+                            <option value="2.2">Straddle</option>
+                            <option value="3.2">Full</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <input type="number" class="time-input" placeholder="Secs">
+                        <div class="slider-container">
+                            <span class="slider-label">Effort</span>
+                            <input type="range" class="effort-slider" min="0.1" max="1.0" step="0.1" value="1.0">
+                        </div>
+                    </div>
+                    <span class="indicator">--</span>
+                </div>
+
+                <!-- Hefesto Row -->
+                <div class="workout-row" data-base-intensity="2.0">
+                    <div class="col">
+                        <label>Hefesto</label>
+                        <select class="progression-select">
+                            <option value="1.0">Partial ROM</option>
+                            <option value="2.5">Full ROM</option>
+                            <option value="3.5">Weighted</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <input type="number" class="time-input" placeholder="Secs">
+                        <div class="slider-container">
+                            <span class="slider-label">Effort</span>
+                            <input type="range" class="effort-slider" min="0.1" max="1.0" step="0.1" value="1.0">
+                        </div>
+                    </div>
+                    <span class="indicator">--</span>
+                </div>
+            </div>
+
+            <button onclick="saveSession()" class="save-btn">SAVE TODAY'S SESSION</button>
+
+            <section class="calendar">
+                <h3>History Log</h3>
+                <div class="log-container" id="history-log">
+                    <!-- Data loads here -->
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
